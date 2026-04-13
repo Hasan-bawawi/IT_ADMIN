@@ -1,0 +1,734 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Layout.master.cs" Inherits="IT_ADMIN.Layout" %>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head runat="server">
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>IT Admin System - PT. Yusen Logistics Indonesia </title>
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+    <!-- Favicon icon -->
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <!-- Custom Stylesheet -->
+    <link href="css/style.css" rel="stylesheet">
+    <link href="./plugins/toastr/css/toastr.min.css" rel="stylesheet">
+    <link href="./plugins/bootstrap-material-datetimepicker/css/bootstrap-material-datetimepicker.css" rel="stylesheet">
+    <!-- Pignose Calender -->
+    <link href="./plugins/pg-calendar/css/pignose.calendar.min.css" rel="stylesheet">
+    <!-- Chartist -->
+    <link rel="stylesheet" href="./plugins/chartist/css/chartist.min.css">
+    <link rel="stylesheet" href="./plugins/chartist-plugin-tooltips/css/chartist-plugin-tooltip.css">
+    <link href="./plugins/tables/css/datatable/dataTables.bootstrap4.min.css" rel="stylesheet">
+    <!-- Page plugins css -->
+    <link href="./plugins/clockpicker/dist/jquery-clockpicker.min.css" rel="stylesheet">
+    <!-- Color picker plugins css -->
+    <link href="./plugins/jquery-asColorPicker-master/css/asColorPicker.css" rel="stylesheet">
+    <!-- Date picker plugins css -->
+    <link href="./plugins/bootstrap-datepicker/bootstrap-datepicker.min.css" rel="stylesheet">
+    <!-- Daterange picker plugins css -->
+    <link href="./plugins/timepicker/bootstrap-timepicker.min.css" rel="stylesheet">
+    <link href="./plugins/bootstrap-daterangepicker/daterangepicker.css" rel="stylesheet">
+    <!-- Dropzone Css -->
+
+    <link href="plugins/dropzone/dropzone.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.css" />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/sweetalert/1.1.3/sweetalert.min.js"></script>
+    <link href="vendors/sweetalert.css" rel="stylesheet" />
+    <link href="plugins/jquery-steps/css/jquery.steps.css" rel="stylesheet">
+    <link href="plugins/summernote/dist/summernote.css" rel="stylesheet" />
+     <style>
+
+     body, form {
+          margin: 0 !important;
+          padding: 0 !important;
+          background-color: #06183d; 
+      }
+       
+     </style>
+
+
+</head>
+
+<body>
+    <form id="form1" runat="server">
+
+        <!--*******************
+		Preloader start
+	********************-->
+
+        <div id="preloader">
+            <div class="loader">
+                <svg class="circular" viewBox="25 25 50 50">
+                    <circle class="path" cx="50" cy="50" r="20" fill="none" stroke-width="3" stroke-miterlimit="10" />
+                </svg>
+            </div>
+        </div>
+
+        <div hidden="hidden">
+            <asp:Label ID="lblNamaBranch" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblLvlUser" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblFullname" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lbNIK" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotif" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblKodeUser" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lbiduser" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lbltitle" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotifPurchase" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotifRequestItem" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotifRequestOnsystem" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotifRequestOnsystemApproveIT" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotifRequestOnsystemDeveloper" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotifRequestAcces" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotifAcceptance" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotifApprovalAcceptance" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotifApprovalAccessConfig" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotifITHelpdesk" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblnotifPasswordExpired" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblEmail" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblYunasApp" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblReqOnSysytem" runat="server" Text=""></asp:Label>
+            <asp:Label ID="lblsection" runat="server" Text=""></asp:Label>
+        </div>
+        <!--*******************
+		Preloader end
+	********************-->
+
+
+        <!--**********************************
+		Main wrapper start
+	***********************************-->
+        <div id="main-wrapper">
+
+            <!--**********************************
+			Nav header start
+		***********************************-->
+            <div class="nav-header">
+                <div class="brand-logo text-center">
+                    <a href="#">
+                        <b class="logo-abbr">
+                            <img src="images/logo.png" alt="">
+                        </b>
+                        <span class="logo-compact">
+                            <img src="images/logo-compact.png" alt=""></span>
+                        <span class="brand-title">
+                            <img src="images/logo-text.png" alt="">
+                        </span>
+                    </a>
+                </div>
+            </div>
+            <!--**********************************
+			Nav header end 
+		***********************************-->
+
+            <!--**********************************
+			Header start
+		***********************************-->
+            <div class="header">
+                <div class="header-content clearfix">
+
+                    <div class="nav-control">
+                        <div class="hamburger">
+                            <span class="toggle-icon"><i class="icon-menu"></i></span>
+
+                        </div>
+                    </div>
+
+                    <div class="header-right">
+                        <ul class="clearfix">
+                            <li class="icons dropdown"><a href="javascript:void(0)" data-toggle="dropdown">
+                                <i class="mdi mdi-bell-outline"></i>
+                                <span runat="server" id="numberNotif" class="badge badge-pill gradient-2 badge-primary">
+                                    <asp:Label ID="txtNotif" runat="server"></asp:Label></span>
+                            </a>
+                                <div class="drop-down animated fadeIn dropdown-menu dropdown-notfication">
+                                    <div class="dropdown-content-heading d-flex justify-content-between">
+                                        <span class="">
+                                            <asp:Label ID="lblShowTotalNotif" Text="0" runat="server"></asp:Label>
+                                            New Notifications</span>
+
+                                    </div>
+                                    <div class="dropdown-content-body">
+                                        <ul>
+                                            <li runat="server" id="ViewReqItemNotif">
+                                                <a href="ApprovalRequestItem.aspx">
+                                                    <span class="mr-3 avatar-icon bg-success-lighten-2"><i class="fa fa-file-text"></i></span>
+                                                    <div class="notification-content">
+                                                        <h6 class="notification-heading">Request Item Form</h6>
+                                                        <span class="notification-text">
+                                                            <asp:Panel ID="PanelNotifReqItem" runat="server"></asp:Panel>
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </li>
+<%--                                            <li runat="server" id="ViewPurchaseNotif">
+                                                <a href="approval_requisition_form.aspx">
+                                                    <span class="mr-3 avatar-icon bg-success-lighten-2"><i class="fa fa-file-text"></i></span>
+                                                    <div class="notification-content">
+                                                        <h6 class="notification-heading">Requesition Form Purchase</h6>
+                                                        <span class="notification-text">
+                                                            <asp:Panel ID="PanelNotifPurchase" runat="server"></asp:Panel>
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </li>--%>
+                                            <li runat="server" id="ViewReqDevSystemNotif">
+                                                <a href="ApprovalRequestDevSystemUser.aspx">
+                                                    <span class="mr-3 avatar-icon bg-danger-lighten-2"><i class="fa fa-file-text"></i></span>
+                                                    <div class="notification-content">
+                                                        <h6 class="notification-heading">Request On System</h6>
+                                                        <span class="notification-text">
+                                                            <asp:Panel ID="PanelNotifReqDevSystem" runat="server"></asp:Panel>
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li runat="server" id="ViewReqDevSystemNotifApproveIT">
+                                                <a href="ApprovalRequestDevSystem.aspx">
+                                                    <span class="mr-3 avatar-icon bg-danger-lighten-2"><i class="fa fa-file-text"></i></span>
+                                                    <div class="notification-content">
+                                                        <h6 class="notification-heading">Request On System</h6>
+                                                        <span class="notification-text">
+                                                            <asp:Panel ID="PanelNotifReqDevSystemApproveIT" runat="server"></asp:Panel>
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li runat="server" id="ViewReqDevSystemNotifDeveloper">
+                                                <a href="OnProgressDevSystem.aspx">
+                                                    <span class="mr-3 avatar-icon bg-danger-lighten-2"><i class="fa fa-file-text"></i></span>
+                                                    <div class="notification-content">
+                                                        <h6 class="notification-heading">Request On System</h6>
+                                                        <span class="notification-text">
+                                                            <asp:Panel ID="PanelNotifReqDevSystemDeveloper" runat="server"></asp:Panel>
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li runat="server" id="ViewReqAccessNotif">
+                                                <a href="ApprovalRequestAcces.aspx">
+                                                    <span class="mr-3 avatar-icon bg-success-lighten-2"><i class="fa fa-file-text"></i></span>
+                                                    <div class="notification-content">
+                                                        <h6 class="notification-heading">Request Access</h6>
+                                                        <span class="notification-text">
+                                                            <asp:Panel ID="PanelNotifReqAccess" runat="server"></asp:Panel>
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li runat="server" id="ViewReqAcceptanceNotif">
+                                                <a href="OnProcessRequestAcceptance.aspx">
+                                                    <span class="mr-3 avatar-icon bg-success-lighten-2"><i class="fa fa-file-text"></i></span>
+                                                    <div class="notification-content">
+                                                        <h6 class="notification-heading">Request Acceptance Declaration</h6>
+                                                        <span class="notification-text">
+                                                            <asp:Panel ID="PanelNotifReqAcceptance" runat="server"></asp:Panel>
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li runat="server" id="ViewApprovalAcceptanceNotif">
+                                                <a href="ApprovalRequestAcceptanceDeclaration.aspx">
+                                                    <span class="mr-3 avatar-icon bg-success-lighten-2"><i class="fa fa-file-text"></i></span>
+                                                    <div class="notification-content">
+                                                        <h6 class="notification-heading">Approval Acceptance Declaration</h6>
+                                                        <span class="notification-text">
+                                                            <asp:Panel ID="PanelNotifApprovalAcceptance" runat="server"></asp:Panel>
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li runat="server" id="ViewReqAccessConfigNotif">
+                                                <a href="ApprovalRequestAccessConfiguration.aspx">
+                                                    <span class="mr-3 avatar-icon bg-success-lighten-2"><i class="fa fa-file-text"></i></span>
+                                                    <div class="notification-content">
+                                                        <h6 class="notification-heading">Request Access Configuration</h6>
+                                                        <span class="notification-text">
+                                                            <asp:Panel ID="PanelNotifReqAccessConfig" runat="server"></asp:Panel>
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li runat="server" id="ViewITHelpdeskNotif">
+                                                <a href="ResponseHelpdesk.aspx">
+                                                    <span class="mr-3 avatar-icon bg-success-lighten-2"><i class="fa fa-file-text"></i></span>
+                                                    <div class="notification-content">
+                                                        <h6 class="notification-heading">Ticket IT Helpdesk</h6>
+                                                        <span class="notification-text">
+                                                            <asp:Panel ID="PanelNotifITHelpdesk" runat="server"></asp:Panel>
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </li>
+                                            <li runat="server" id="ViewExpiredPasswordNotif">
+                                                <a href="PasswordManagement.aspx">
+                                                    <span class="mr-3 avatar-icon bg-success-lighten-2"><i class="fa fa-file-text"></i></span>
+                                                    <div class="notification-content">
+                                                        <h6 class="notification-heading">Password Expiration Notice</h6>
+                                                        <span class="notification-text">
+                                                            <asp:Panel ID="PanelNotifPasswordExpired" runat="server"></asp:Panel>
+                                                        </span>
+                                                    </div>
+                                                </a>
+                                            </li>
+
+                                        </ul>
+
+                                    </div>
+                                </div>
+                            </li>
+                            <li class="icons dropdown d-none d-md-flex">
+                                <div class="header-left">
+                                    <div class="input-group icons">
+                                        <div class="input-group-prepend">
+                                            <span class="input-group-text bg-transparent border-0 pr-2 pr-sm-3" id="basic-addon1"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                            
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <!--**********************************
+			Header end ti-comment-alt
+		***********************************-->
+
+            <!--**********************************
+			Sidebar start
+		***********************************-->
+            <div class="nk-sidebar">
+                <div class="nk-nav-scroll">
+                    <div>
+                        <br />
+                    </div>
+                    <div id="mainnav-profile" class="mainnav-profile">
+                        <div class="profile-wrap text-center">
+                            <a href="#profile-nav" class="box-block" data-toggle="collapse" aria-expanded="false">
+                                <span class="nav-text">
+                                    <img src="images/img.png" height="40" width="40" alt="">
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                    <div>
+                        <br />
+                    </div>
+                    <div class="mainnav-profile">
+                        <div class="profile-wrap text-center">
+                            <a href="#profile-nav" class="box-block" data-toggle="collapse" aria-expanded="false">
+                                <span class="nav-text">
+                                    <label runat="server" id="lbFullname" style="color: white;"></label>
+                                </span>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="mainnav-profile">
+                        <div class="profile-wrap text-center">
+                            <a runat="server" href="profile.aspx"><i class="fa fa-user menu-icon" aria-hidden="true"></i><span>&nbsp;Profile</span></a>
+                            &nbsp;&nbsp;
+                            <a runat="server" href="login.aspx"><i class="fa fa-sign-out menu-icon" aria-hidden="true"></i><span>&nbsp;Logout</span></a>
+                        </div>
+                    </div>
+                    <div>
+                        <br />
+                    </div>
+                    <ul class="metismenu" id="menu">
+                        <%--<li class="nav-label">Dashboard</li>--%>
+                        <li id="home_user" runat="server">
+                            <a class="nav-link" href="Dashboard2.aspx">
+                                <i class="fa fa-home menu-icon"></i>
+                                <span>Home</span></a>
+
+                        </li>
+                        <li runat="server" id="dashboard_admin">
+                            <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                                <i class="icon-speedometer menu-icon"></i><span class="nav-text">Dashboard</span>
+                            </a>
+                            <ul aria-expanded="false">
+                                <li runat="server" id="dashboard_all"><a href="Dashboard.aspx"><span class="nav-text">Dashboard Overview</span></a></li>
+                                <li runat="server" id="dashboard_item"><a href="DashboardSummary.aspx"><span class="nav-text">Dashboard Summary</span></a></li>
+                            </ul>
+                        </li>
+                        <%--<li runat="server" id="dashboard_admin">
+						<a class="nav-link" href="Dashboard.aspx">
+							<i class="icon-speedometer menu-icon"></i><span class="nav-text">Dashboard</span>
+						</a>
+						
+					</li>--%>
+
+                        <li runat="server" id="user_management" class="mega-menu mega-menu-sm">
+                            <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                                <i class="fa fa-users menu-icon"></i><span class="nav-text">User Management</span>
+                            </a>
+                            <ul aria-expanded="false">
+                                <li runat="server" id="employeess"><a href="Employees.aspx"><span class="nav-text">Employees</span></a></li>
+                                <li runat="server" id="manageroles"><a href="ManageRoles.aspx"><span class="nav-text">Manage Roles</span></a></li>
+                                <li runat="server" id="sendmassemail"><a href="SendBulkMassEmail.aspx"><span class="nav-text">Send Mass Emails</span></a></li>
+                            </ul>
+                        </li>
+
+<%--                        <li runat="server" id="ITGoodsStock">
+                            <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                                <i class="fa fa-cube"></i><span class="nav-text">IT Goods Stock</span>
+                            </a>
+                            <ul aria-expanded="false">
+                                <li runat="server" id="master_data_it_goods_stock">
+                                    <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                                        <span class="nav-text">Master Data</span>
+                                    </a>
+                                    <ul aria-expanded="false">
+                                        <li runat="server" id="categories"><a href="Categories.aspx"><span class="nav-text">Categories</span></a></li>
+                                        <li runat="server" id="item"><a href="Item.aspx"><span class="nav-text">Item</span></a></li>
+                                        <%--<li runat="server" id="unitofmeasurement"><a href="unit_of_measurement.aspx"><span class="nav-text">Unit Of Measurement</span></a></li>--%>
+<%--                                        <li runat="server" id="openstockdefault"><a href="OpenStcokDefault.aspx"><span class="nav-text">Open Stock Default</span></a></li>--%>
+                                        <%--<li runat="server" id="vendor_menu">
+										<a class="has-arrow" href="javascript:void()" aria-expanded="false">
+											<span class="nav-text">Vendor</span>
+										</a>
+										<ul aria-expanded="false">
+											<li runat="server" id="vendor_category"><a href="vendor_category.aspx"><span class="nav-text">Category</span></a></li>
+											<li runat="server" id="vendor_name"><a href="vendor_name.aspx"><span class="nav-text">Vendor Name</span></a></li>
+										</ul>
+									</li>--%>
+<%--                                    </ul>
+                                </li>--%>
+<%--                                <li runat="server" id="orders">
+                                    <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                                        <span class="nav-text">Orders</span>
+                                    </a>
+                                    <ul aria-expanded="false">
+                                        <li runat="server" id="purchase"><a href="Purchase.aspx"><span class="nav-text">Requisition Form (RF)</span></a></li>
+                                        <li runat="server" id="statusorder"><a href="StatusOrder.aspx"><span class="nav-text">Status Order</span></a></li>
+                                    </ul>
+                                </li>
+                                <li runat="server" id="stock">
+                                    <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                                        <span class="nav-text">Stock</span>
+                                    </a>
+                                    <ul aria-expanded="false">
+                                        <%--<li runat="server" id="goods_receipt"><a href="goods_receipt.aspx"><span class="nav-text">Goods Receipt</span></a></li>--%>
+<%--                                        <li runat="server" id="inputstock"><a href="InputStock.aspx"><span class="nav-text">Input Stock</span></a></li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </li>--%>
+
+                        <%--<li runat="server" id="purchasing">
+						<a class="has-arrow" href="javascript:void()" aria-expanded="false">
+							<i class="fa fa-cart-plus"></i><span class="nav-text">Purchase</span>
+						</a>
+						<ul aria-expanded="false">
+							<li runat="server" id="requesition_form"><a href="requesition_form.aspx" aria-expanded="false"><span class="nav-text">Requesition Form (RF)</span></a></li>
+							<li runat="server" id="purchase_order"><a href="purchase_order.aspx" aria-expanded="false"><span class="nav-text">Purchase Order (PO)</span></a></li>
+						</ul>
+					</li>--%>
+
+                        <li runat="server" id="form">
+                            <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                                <i class="icon-note menu-icon"></i><span class="nav-text">Request Forms</span>
+                            </a>
+                            <ul aria-expanded="false">
+                                <li runat="server" id="requestaccess"><a href="RequestAccess.aspx"><span class="nav-text">Request Access</span></a></li>
+                                <li runat="server" id="requestitem"><a href="RequestItem.aspx"><span class="nav-text">Request Item</span></a></li>
+                                <li runat="server" id="requestonsystem"><a href="RequestDevSystem.aspx"><span class="nav-text">Request On System</span></a></li>
+                                <li runat="server" id="acceptanceadm"><a href="RequestAcceptanceDeclaration.aspx"><span class="nav-text">Acceptance Declaration - ADMIN</span></a></li>
+                                <li runat="server" id="acceptanceuser"><a href="OnProcessRequestAcceptance.aspx" aria-expanded="false"><span class="nav-text">Acceptance Declaration - USER</span></a></li>
+                                <li runat="server" id="requestaccessconfig"><a href="RequestAccessConfiguration.aspx"><span class="nav-text">Request Access Configuration</span></a></li>   
+                                <li runat="server" id="fixedassettransferform"><a href="RequestFixedAssetTransferForm.aspx"><span class="nav-text">Request Fixed Asset Transfer</span></a></li>
+                                 <li runat="server" id="it_helpdesk"><a href="ITHelpdesk1.aspx"><span class="nav-text">Request IT Helpdesk</span></a></li>
+                            </ul>
+                        </li>
+
+                        <li runat="server" id="approval">
+                            <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                                <i class="fa fa-check-square-o"></i><span class="nav-text">Approval</span>
+                            </a>
+                            <ul aria-expanded="false">
+                                <li runat="server" id="apprequestaccess"><a href="ApprovalRequestAcces.aspx" aria-expanded="false"><span class="nav-text">Request Access</span></a></li>
+                                <li runat="server" id="apprequestitems"><a href="ApprovalRequestItem.aspx" aria-expanded="false"><span class="nav-text">Request Item</span></a></li>
+                                <li runat="server" id="apprequestonsystem"><a href="ApprovalRequestDevSystem.aspx" aria-expanded="false"><span class="nav-text">Request On System - IT</span></a></li>
+                                <li runat="server" id="apprequestonsystemUser"><a href="ApprovalRequestDevSystemUser.aspx" aria-expanded="false"><span class="nav-text">Request On System - USER</span></a></li>
+<%--                                <li runat="server" id="apprequisitionform"><a href="approval_requisition_form.aspx" aria-expanded="false"><span class="nav-text">Requisition Form (RF)</span></a></li>--%>
+                                <%--<li runat="server" id="apppurchaseorder"><a href="approval_purchase_order.aspx" aria-expanded="false"><span class="nav-text">Purchase Order (PO)</span></a></li>--%>
+                                <li runat="server" id="appacceptancedeclaration"><a href="ApprovalRequestAcceptanceDeclaration.aspx" aria-expanded="false"><span class="nav-text">Acceptance Declaration</span></a></li>
+                                <li runat="server" id="apprequestaccessconfig"><a href="ApprovalRequestAccessConfiguration.aspx" aria-expanded="false"><span class="nav-text">Request Access Configuration</span></a></li>
+                                <li runat="server" id="apprequestaccessyunas"><a href="ApprovalRequestAccessYunasSystem.aspx" aria-expanded="false"><span class="nav-text">Request Yunas System</span></a></li>
+
+                            </ul>
+                        </li>
+
+                        <li runat="server" id="requeststatus">
+                            <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                                <i class="fa fa-info-circle menu-icon"></i><span class="nav-text">Request Status</span>
+                            </a>
+                            <ul aria-expanded="false">
+                               <%-- <li runat="server" id="statusrequestaccess"><a href="OnProcessRequestAccess.aspx" aria-expanded="false"><span class="nav-text">Request Access</span></a></li>
+                                <li runat="server" id="ExecutionRequestAccessForm"><a href="ExecutionRequestAccessForm.aspx" aria-expanded="false"><span class="nav-text">Execution Request Access</span></a></li>--%>
+                                <li runat="server" id="ExecutionReqAccessIT"><a href="ExecutionReqAccessIT.aspx" aria-expanded="false"><span class="nav-text">Request Access</span></a></li>
+                                <li runat="server" id="statusrequestitem"><a href="ItemOut.aspx" aria-expanded="false"><span class="nav-text">Request Item</span></a></li>
+                                <li runat="server" id="statusrequestonsystem"><a href="OnProgressDevSystem.aspx" aria-expanded="false"><span class="nav-text">Request On System</span></a></li>
+                                <li runat="server" id="statusrequestaccessconfig"><a href="StatusProcessRequestAccessConfig.aspx" aria-expanded="false"><span class="nav-text">Request Access Configuration</span></a></li>
+                                <li runat="server" id="statusacceptancedeclaration"><a href="AcceptanceDecStatus.aspx" aria-expanded="false"><span class="nav-text">Acceptance Declaration</span></a></li>
+                                <li runat="server" id="statusithelpdesk"><a href="ResponseHelpdesk.aspx" aria-expanded="false"><span class="nav-text">IT Helpdesk</span></a></li>
+                                <li runat="server" id="statusreqnewitems"><a href="StatusRequestNewItems.aspx" aria-expanded="false"><span class="nav-text">Request New Items</span></a></li>
+                                <li runat="server" id="projecttimetable"><a href="ProjectTimeTables.aspx" aria-expanded="false"><span class="nav-text">Project Time Table</span></a></li>
+                                <li runat="server" id="returnitem"><a href="ReturnItem.aspx"><span class="nav-text">Request Return</span></a></li>
+                            </ul>
+                        </li>
+
+                        <li runat="server" id="logbook">
+                            <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                                <i class="icon-notebook menu-icon"></i><span class="nav-text">Log Book</span>
+                            </a>
+                            <ul aria-expanded="false">
+                                <li runat="server" id="incident"><a href="IncidentReport.aspx" aria-expanded="false"><span class="nav-text">Incident Report</span></a></li>
+                                <li runat="server" id="networkingcheck"><a href="NetworkingCheck.aspx" aria-expanded="false"><span class="nav-text">Networking Check</span></a></li>
+                                <li runat="server" id="managepassword"><a href="PasswordManagement.aspx" aria-expanded="false"><span class="nav-text">Password Management</span></a></li>
+                                <li runat="server" id="it_guidance"><a href="it_guidance.aspx" aria-expanded="false"><span class="nav-text">IT Guidance</span></a></li>
+                                <li runat="server" id="backup_db_checking"><a href="backup_db_checking.aspx" aria-expanded="false"><span class="nav-text">Backup DB Check</span></a></li>
+                            </ul>
+                        </li>
+                        <li runat="server" id="others">
+                            <a class="has-arrow" href="javascript:void()" aria-expanded="false">
+                                <i class="fa fa-calendar menu-icon"></i><span class="nav-text">Project Time Table</span>
+                            </a>
+                            <ul aria-expanded="false">
+                                <li runat="server" id="phasetype"><a href="PhaseType.aspx"><span class="nav-text">Phase Type</span></a></li>
+                                <li runat="server" id="phaseactivity"><a href="PhaseActivity.aspx"><span class="nav-text">Phase Activity</span></a></li>
+                                <%--<li runat="server" id="projecttimetable"><a href="ProjectTimeTables.aspx" aria-expanded="false"><span class="nav-text">Project Time Table</span></a></li>--%>
+                            </ul>
+                        </li>
+                        <%--<li id="ithelpdesk" runat="server">
+						<a class="nav-link" href="ITHelpdesk.aspx">
+						<i class="fa fa-ticket menu-icon"></i>
+						<span>IT Helpdesk</span></a>
+					</li>--%>
+
+                        <li id="encryptpdf" runat="server">
+                            <a class="nav-link" href="EncryptFilePDF.aspx">
+                                <i class="fa fa-lock menu-icon"></i>
+                                <span>Encrypt File PDF</span></a>
+                        </li>
+                        <li id="allreports" runat="server">
+                            <a class="nav-link" href="Reports.aspx">
+                                <i class="fa fa-bar-chart menu-icon"></i>
+                                <span>Reports</span></a>
+                        </li>
+                        <%--<li id="reports" runat="server">
+						<a class="nav-link" href="all_reports.aspx">
+						<i class="fa fa-bar-chart menu-icon"></i>
+					<span>Reports</span></a>
+					</li>--%>
+
+                        <%--<li runat="server" id="reports">
+						<a class="has-arrow" href="javascript:void()" aria-expanded="false">
+							<i class="fa fa-bar-chart menu-icon"></i><span class="nav-text">Reports</span>
+						</a>
+						<ul aria-expanded="false">
+							<li runat="server" id="reportrequestaccess"><a href="ReportRequestAccess.aspx"><span class="nav-text">Report Request Access</span></a></li>
+							<li runat="server" id="reportrequestitem"><a href="ReportRequestItem.aspx"><span class="nav-text">Report Request Item</span></a></li>
+							<li runat="server" id="reportrequestonsystem"><a href="ReportRequestOnSystem.aspx"><span class="nav-text">Report Request On System</span></a></li>
+							<li runat="server" id="reportpurchase"><a href="ReportRFPurchase.aspx"><span class="nav-text">Report Request Purchase</span></a></li>
+							<li runat="server" id="reportacceptance"><a href="ReportAcceptanceDeclarationForm.aspx"><span class="nav-text">Report Acceptance Declaration</span></a></li>
+							<li runat="server" id="reportrequestaccessconfig"><a href="ReportRequestAccessConfiguration.aspx"><span class="nav-text">Report Request Access Configuration</span></a></li>
+							<li runat="server" id="reportnetworkingcheck"><a href="ReportNetworkingCheck.aspx"><span class="nav-text">Report Networking Check</span></a></li>
+							<li runat="server" id="reportithelpdesk"><a href="ReportITHelpdesk.aspx"><span class="nav-text">Report IT Helpdesk</span></a></li>
+						</ul>
+					</li>--%>
+
+                        <%--<li id="" runat="server">
+						<a class="nav-link" href="IncidentReport.aspx">
+						<i class="fa fa-volume-control-phone menu-icon"></i>
+						<span>Incident Report</span></a>
+					</li>--%>
+                    </ul>
+                </div>
+            </div>
+            <!--**********************************
+			Sidebar end
+		***********************************-->
+
+            <!--**********************************
+			Content body start
+		***********************************-->
+            <div class="content-body">
+                <div class="page-content">
+                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                    </asp:ContentPlaceHolder>
+                </div>
+            </div>
+            <!--**********************************
+			Content body end
+		***********************************-->
+
+
+            <!--**********************************
+			Footer start
+		***********************************-->
+            <div class="footer">
+                <div class="copyright">
+                    <p>Copyright &copy; Designed & Developed by IT Develop Yusen Jakarta 2021</p>
+                </div>
+            </div>
+            <!--**********************************
+			Footer end
+		***********************************-->
+        </div>
+        <!--**********************************
+		Main wrapper end
+	***********************************-->
+
+        <!--**********************************
+		Scripts
+	***********************************-->
+        <script src="plugins/common/common.min.js"></script>
+        <script src="js/custom.min.js"></script>
+        <script src="js/settings.js"></script>
+        <script src="js/gleek.js"></script>
+        <script src="js/styleSwitcher.js"></script>
+
+        <script src="plugins/chart.js/Chart.bundle.min.js"></script>
+        <script src="js/plugins-init/chartjs-init.js"></script>
+
+        <!-- PNotify -->
+        <link href="vendors/pnotify/dist/pnotify.css" rel="stylesheet">
+        <link href="vendors/pnotify/dist/pnotify.buttons.css" rel="stylesheet">
+        <link href="vendors/pnotify/dist/pnotify.nonblock.css" rel="stylesheet">
+        <script src="vendors/pnotify/dist/pnotify.js"></script>
+        <script src="vendors/pnotify/dist/pnotify.buttons.js"></script>
+        <script src="vendors/pnotify/dist/pnotify.nonblock.js"></script>
+
+        <!-- Chartjs -->
+        <script src="./plugins/chart.js/Chart.bundle.min.js"></script>
+        <!-- Circle progress -->
+        <script src="./plugins/circle-progress/circle-progress.min.js"></script>
+        <!-- Datamap -->
+        <script src="./plugins/d3v3/index.js"></script>
+        <script src="./plugins/topojson/topojson.min.js"></script>
+        <script src="./plugins/datamaps/datamaps.world.min.js"></script>
+        <!-- Morrisjs -->
+        <script src="./plugins/raphael/raphael.min.js"></script>
+        <script src="./plugins/morris/morris.min.js"></script>
+        <!-- Pignose Calender -->
+        <script src="./plugins/moment/moment.min.js"></script>
+        <script src="./plugins/pg-calendar/js/pignose.calendar.min.js"></script>
+        <!-- ChartistJS -->
+        <script src="./plugins/chartist/js/chartist.min.js"></script>
+        <script src="./plugins/chartist-plugin-tooltips/js/chartist-plugin-tooltip.min.js"></script>
+
+        <script src="./plugins/tables/js/jquery.dataTables.min.js"></script>
+        <script src="./plugins/tables/js/datatable/dataTables.bootstrap4.min.js"></script>
+        <script src="./plugins/tables/js/datatable-init/datatable-basic.min.js"></script>
+
+        <!-- Toastr -->
+        <script src="./plugins/toastr/js/toastr.min.js"></script>
+        <script src="./plugins/toastr/js/toastr.init.js"></script>
+        <script src="./js/dashboard/dashboard-1.js"></script>
+
+        <script src="./plugins/moment/moment.js"></script>
+        <script src="./plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js"></script>
+        <!-- Clock Plugin JavaScript -->
+        <script src="./plugins/clockpicker/dist/jquery-clockpicker.min.js"></script>
+        <!-- Color Picker Plugin JavaScript -->
+        <script src="./plugins/jquery-asColorPicker-master/libs/jquery-asColor.js"></script>
+        <script src="./plugins/jquery-asColorPicker-master/libs/jquery-asGradient.js"></script>
+        <script src="./plugins/jquery-asColorPicker-master/dist/jquery-asColorPicker.min.js"></script>
+        <!-- Date Picker Plugin JavaScript -->
+        <script src="./plugins/bootstrap-datepicker/bootstrap-datepicker.min.js"></script>
+        <!-- Date range Plugin JavaScript -->
+        <script src="./plugins/timepicker/bootstrap-timepicker.min.js"></script>
+        <script src="./plugins/bootstrap-daterangepicker/daterangepicker.js"></script>
+        <script src="./plugins/moment/moment.js"></script>
+        <script src="./plugins/bootstrap-material-datetimepicker/js/bootstrap-material-datetimepicker.js"></script>
+
+        <script src="./js/plugins-init/form-pickers-init.js"></script>
+        <!-- Dropzone Plugin Js -->
+        <script src="../../plugins/dropzone/dropzone.js"></script>
+
+        <!-- Datatables -->
+
+        <link href="plugins/tables/css/datatable/dataTables.bootstrap4.min.css" rel="stylesheet">
+        <script src="plugins/tables/js/jquery.dataTables.min.js"></script>
+        <script src="plugins/tables/js/datatable/dataTables.bootstrap4.min.js"></script>
+        <script src="plugins/tables/js/datatable-init/datatable-basic.min.js"></script>
+
+        <script src="plugins/jquery-steps/build/jquery.steps.min.js"></script>
+        <script src="plugins/jquery-validation/jquery.validate.min.js"></script>
+        <script src="js/plugins-init/jquery-steps-init.js"></script>
+        <script src="plugins/summernote/dist/summernote.min.js"></script>
+        <script src="plugins/summernote/dist/summernote-init.js"></script>
+
+
+        <script>
+            (function ($) {
+                "use strict"
+
+                new quixSettings({
+                    version: "light", //2 options "light" and "dark"
+                    layout: "vertical", //2 options, "vertical" and "horizontal"
+                    navheaderBg: "color_1", //have 10 options, "color_1" to "color_10"
+                    headerBg: "color_1", //have 10 options, "color_1" to "color_10"
+                    sidebarStyle: "vertical", //defines how sidebar should look like, options are: "full", "compact", "mini" and "overlay". If layout is "horizontal", sidebarStyle won't take "overlay" argument anymore, this will turn into "full" automatically!
+                    sidebarBg: "color_1", //have 10 options, "color_1" to "color_10"
+                    sidebarPosition: "fixed", //have two options, "static" and "fixed"
+                    headerPosition: "static", //have two options, "static" and "fixed"
+                    containerLayout: "wide",  //"boxed" and  "wide". If layout "vertical" and containerLayout "boxed", sidebarStyle will automatically turn into "overlay".
+                    direction: "ltr" //"ltr" = Left to Right; "rtl" = Right to Left
+                });
+
+
+            })(jQuery);
+        </script>
+
+        <script>
+            $(document).ready(function () {
+                $('#date').bootstrapMaterialDatePicker
+                    ({
+                        time: false,
+                        clearButton: true
+                    });
+                $('#time').bootstrapMaterialDatePicker
+                    ({
+                        date: false,
+                        shortTime: false,
+                        format: 'HH:mm'
+                    });
+                $('#date-format').bootstrapMaterialDatePicker
+                    ({
+                        format: 'dddd DD MMMM YYYY - HH:mm'
+                    });
+                $('#date-fr').bootstrapMaterialDatePicker
+                    ({
+                        format: 'DD/MM/YYYY HH:mm',
+                        lang: 'fr',
+                        weekStart: 1,
+                        cancelText: 'ANNULER',
+                        nowButton: true,
+                        switchOnClick: true
+                    });
+
+                $('#date-end').bootstrapMaterialDatePicker
+                    ({
+                        weekStart: 0, format: 'DD/MM/YYYY HH:mm'
+                    });
+                $('#date-start').bootstrapMaterialDatePicker
+                    ({
+                        weekStart: 0, format: 'DD/MM/YYYY HH:mm', shortTime: true
+                    }).on('change', function (e, date) {
+                        $('#date-end').bootstrapMaterialDatePicker('setMinDate', date);
+                    });
+                $.material.init()
+            });
+        </script>
+
+        <script src="vendors/sweetalert.js"></script>
+        <script src="vendors/sweetalert.min.js"></script>
+    </form>
+</body>
+
+</html>

@@ -1,0 +1,190 @@
+﻿<%@ Page Title="" Language="C#" MasterPageFile="~/Layout.Master" AutoEventWireup="true" CodeBehind="ReportRequestItem.aspx.cs" Inherits="IT_ADMIN.ReportRequestItem" %>
+<%@ Register assembly="Microsoft.ReportViewer.WebForms, Version=15.0.0.0, Culture=neutral, PublicKeyToken=89845DCD8080CC91" namespace="Microsoft.Reporting.WebForms" tagprefix="rsweb" %>
+<asp:Content ID="Content1" ContentPlaceHolderID="head" runat="server">
+</asp:Content>
+<asp:Content ID="Content2" ContentPlaceHolderID="ContentPlaceHolder1" runat="server">
+	
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item"><a href="javascript:void(0)">Main Menu</a></li>
+				<li class="breadcrumb-item"><a href="javascript:void(0)">Report</a></li>
+				<li class="breadcrumb-item active"><a>Request Item</a></li>
+			</ol>
+		
+	<div hidden="hidden">
+		<asp:HiddenField ID="lblNamaBranch" runat="server" />
+		<asp:HiddenField ID="hlbID" runat="server" />
+		<asp:HiddenField ID="hlbnikrequester" runat="server" />
+		<asp:HiddenField ID="hlbnikapprover" runat="server" />
+		<asp:HiddenField ID="hlbnikitsupport" runat="server" />
+		<asp:HiddenField ID="hlbemailapprover" runat="server" />
+		<asp:HiddenField ID="txtTicketNo" runat="server" />
+	</div>
+	<div hidden="hidden">
+		<asp:ScriptManager ID="ScriptManager1" runat="server">
+		</asp:ScriptManager>
+		<rsweb:ReportViewer ID="ReportViewerRequestItem" runat="server" Width="100%" Height="100%">
+		</rsweb:ReportViewer>
+	</div>
+
+	<div class="container-fluid">
+				<div class="row">
+					<div class='col-sm-2'>
+							Date From
+							<div class="form-group">
+							<div class='input-group'>
+							<input type="text" id="txtDateFrom" data-validate-length-range="5,15" runat="server" class="form-control input-rounded datepicker1" placeholder="Date From" >
+							</div>
+							</div>
+					</div>
+
+					<div class='col-sm-2'>
+							Date To
+							<div class="form-group">
+							<div class='input-group'>
+							<input type="text" id="txtDateTo" data-validate-length-range="5,15" runat="server" class="form-control input-rounded datepicker1" placeholder="Date To" >
+							</div>
+							</div>
+					</div>
+					
+					<div class='col-sm-2'>
+					Branch
+					<div class="form-group">
+						<div class='input-group'>
+							<asp:DropDownList ID="ddlBranch" class="form-control custom-select mr-sm-2" AppendDataBoundItems="true"
+							runat="server" OnSelectedIndexChanged="ddlBranch_SelectedIndexChanged">
+								<asp:ListItem Enabled="true" Text="Select Branch" Value="-1"></asp:ListItem>
+								<asp:ListItem Text="YLID-JKT" Value="1"></asp:ListItem>
+								<asp:ListItem Text="YLID-CGK" Value="2"></asp:ListItem>
+								<asp:ListItem Text="YLID-SUB" Value="3"></asp:ListItem>
+								<asp:ListItem Text="YLID-CBT" Value="4"></asp:ListItem>
+								<asp:ListItem Text="YLID-SRG" Value="5"></asp:ListItem>
+							</asp:DropDownList>
+						</div>
+					</div>
+				</div>
+				
+					<div class='col-sm-1'>
+							.
+							<div class="form-group">
+							<div class='input-group'>
+							<button type="button" class="btn btn-secondary" onclick="<%=btnCheck.ClientID %>.click()">
+							<i class="fa fa-check-circle"></i>  Check</button>
+							<asp:Button runat="server" Style="display: none;" ID="btnCheck" OnClick="btnCheck_Click"></asp:Button>
+							</div>
+							</div>
+					</div>
+					<div class='col-sm-2'>
+							.
+							<div class="form-group">
+							<div class='input-group'>
+							<button type="button" onclick="<%=btnGenerateReport.ClientID %>.click()" class="btn btn-secondary">
+							<span class="btn-icon-left"><i class="fa fa-download color-success"></i> </span>Generate Report</button>
+							<asp:Button runat="server" Style="display: none;" ID="btnGenerateReport" OnClick="btnGenerateReport_Click"></asp:Button>
+							</div>
+							</div>
+					</div>
+
+					
+
+					<div class="col-12">
+						<div class="card">
+							<div class="card-body">
+								<div class="card-header d-sm-flex align-items-center justify-content-between mb-4">
+								<h4 class="card-title">Report User Request Item</h4>
+								
+								</div>
+								<hr />
+								<div class="table-responsive">
+									<asp:GridView ID="TableReportRequestItem" runat="server" CssClass="table table-striped table-bordered zero-configuration text-nowrap" AutoGenerateColumns="False" style="width:100%"
+								ShowHeaderWhenEmpty="true" EmptyDataText="No Record Found" OnRowCommand="TableReportRequestItem_RowCommand" OnSelectedIndexChanged="TableReportRequestItem_SelectedIndexChanged">
+							<HeaderStyle BackColor="#06183d" ForeColor="White"  />
+								<Columns>
+								<asp:CommandField ShowSelectButton="True" buttontype="Image" SelectImageUrl="~/images/download_pdf.png" SelectText="Select" ControlStyle-ForeColor="Blue"/>
+								<asp:BoundField DataField="ticket_no" HeaderText="Ticket No." />
+								<asp:BoundField DataField="RequestBy" HeaderText="Request By" />
+								<asp:BoundField DataField="ApproveBy" HeaderText="Approve By" />
+								<asp:BoundField DataField="SupportBy" HeaderText="Support By" />
+								<asp:BoundField DataField="computer_name" HeaderText="Computer Name" />
+								<asp:BoundField DataField="request_description" HeaderText="Description" />
+								<asp:BoundField DataField="note" HeaderText="Note" />
+								<asp:BoundField DataField="request_date" HeaderText="Request Date" />
+								<asp:BoundField DataField="finish_date" HeaderText="Finish Date" />
+								<asp:BoundField DataField="kode_barang" HeaderText="Code Item" />
+								<asp:BoundField DataField="Item" HeaderText="Item" />
+								<asp:BoundField DataField="Merk" HeaderText="Merk" />
+								<asp:BoundField DataField="Tipe" HeaderText="Tipe" />
+								<asp:BoundField DataField="jumlah_item" HeaderText="Quantity" />
+								<asp:BoundField DataField="status_req" HeaderText="Status Request" />
+								<asp:BoundField DataField="status_approve" HeaderText="Status Approve" />
+								<asp:BoundField DataField="nama_branch" HeaderText="Branch" />
+								<asp:BoundField DataField="status_item" HeaderText="Status Item" />
+							</Columns>
+							</asp:GridView>
+								</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+	<!-- Generate modal -->
+				 <%-- <div class="modal fade bs-example-modal-lg" id="mdlRequestItem" tabindex="-1" role="dialog" aria-hidden="true">
+					<div class="modal-dialog modal-lg">
+					  <div class="modal-content">
+
+						<div class="modal-header">
+						  <h4 class="modal-title" id="myModalLabel1">Please Select Date to Get Report !</h4>
+						  <button type="button" class="close" data-dismiss="modal"><span aria-hidden="true">×</span>
+						  </button>
+						</div>
+						<div class="modal-body">
+						 <div class="row">
+							
+
+
+							<div class='col-sm-4'>
+							<br />
+							<button type="button" onclick="<%=btnSubmit.ClientID %>.click()" class="btn mb-1 btn-rounded btn-success">
+							<span class="btn-icon-left"><i class="fa fa-save color-success"></i> </span>Submit</button>
+							<asp:Button runat="server" Style="display: none;" ID="btnSubmit" OnClick="btnSubmit_Click"></asp:Button>
+
+							</div>
+
+						</div>
+						</div>
+						<div class="modal-footer">
+						  <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+						  
+						</div>
+						  
+					  </div>
+					</div>
+</div>--%>
+
+	<!-- Datatables -->
+	
+	<link href="./plugins/tables/css/datatable/dataTables.bootstrap4.min.css" rel="stylesheet">
+	<script src="./plugins/tables/js/jquery.dataTables.min.js"></script>
+	<script src="./plugins/tables/js/datatable/dataTables.bootstrap4.min.js"></script>
+	<script src="./plugins/tables/js/datatable-init/datatable-basic.min.js"></script>
+	
+	<script type="text/javascript" src="vendors/date/JS/jquery-1.10.2.min.js"></script>
+	
+	<script>
+		$(document).ready(function () {
+			$(".datepicker1").datepicker({ format: 'mm/dd/yyyy', autoclose: true, todayBtn: 'linked' })
+		});
+	</script>
+	<script type="text/javascript">
+		$(document).ready(function () {
+			$("[id*=TableReportRequestItem]").DataTable(
+				{
+					bLengthChange: true,
+					lengthMenu: [[5, 10, -1], [5, 10, "All"]],
+					bFilter: true,
+					bSort: true,
+					bPaginate: true
+				});
+		});
+	</script>
+</asp:Content>

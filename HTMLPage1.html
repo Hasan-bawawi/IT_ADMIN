@@ -1,0 +1,35 @@
+﻿<asp:GridView ID="TableEditCareerHistory" runat="server"
+              CssClass="table table-striped row-border order-column table-bordered zero-configuration text-nowrap grid"
+              AutoGenerateColumns="False" Style="width: 100%" TabIndex="0"
+              ShowHeaderWhenEmpty="true"
+              EmptyDataText="No Record Found"
+              DataKeyNames="id"
+              ClientIDMode="Static">
+    <HeaderStyle BackColor="#06183d" ForeColor="White" />
+    <Columns>
+        <asp:BoundField DataField="id" HeaderText="id" ReadOnly="True" />
+        <asp:BoundField DataField="nik" HeaderText="Employee Number" ReadOnly="True" />
+        <asp:BoundField DataField="Full Name" HeaderText="Full Name" ReadOnly="True" />
+        <asp:BoundField DataField="Title" HeaderText="Title" ReadOnly="True" />
+        <asp:BoundField DataField="Division" HeaderText="Division" ReadOnly="True" />
+        <asp:BoundField DataField="Section" HeaderText="Section" ReadOnly="True" />
+        <asp:BoundField DataField="Location" HeaderText="Location" ReadOnly="True" />
+        <asp:TemplateField HeaderText="Category">
+            <ItemTemplate>
+                <asp:DropDownList ID="ddlCategory" runat="server" CssClass="form-select form-select-sm">
+                    <asp:ListItem Value="Promotion">Promotion</asp:ListItem>
+                    <asp:ListItem Value="Mutation">Mutation</asp:ListItem>
+                    <asp:ListItem Value="Rotation">Rotation</asp:ListItem>
+                    <asp:ListItem Value="Demotion">Demotion</asp:ListItem>
+                </asp:DropDownList>
+            </ItemTemplate>
+        </asp:TemplateField>
+        <asp:BoundField DataField="modified_by" HeaderText="Modified by" ReadOnly="True" />
+        <asp:BoundField DataField="modification_date" HeaderText="Modified Date" ReadOnly="True" />
+    </Columns>
+    <EmptyDataTemplate>
+        <tr>
+            <td colspan="9" style="text-align:center;">No records found.</td>
+        </tr>
+    </EmptyDataTemplate>
+</asp:GridView>
